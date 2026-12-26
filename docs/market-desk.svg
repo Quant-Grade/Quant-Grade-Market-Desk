@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="374" viewBox="0 0 1080 374" role="img" aria-labelledby="title desc">
+<title id="title">Quant-Grade Market Desk</title>
+<desc id="desc">Three market measurements feed one report. The policy gate can block it, restrict it to preview, or permit delivery with an explicit send request.</desc>
+<defs>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#203441" fill="none"/></pattern>
+</defs>
+<rect width="1080" height="374" fill="#091925"/><rect width="1080" height="374" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" fill="#ffefd1">
+<text x="40" y="54" font-size="23" font-weight="700" letter-spacing="3">QUANT-GRADE   /   MARKET DESK</text>
+<text x="1035" y="54" text-anchor="end" fill="#ff914a" font-weight="700" font-size="20" letter-spacing="2">REPORT ROUTING</text>
+<path d="M42 79H1037" stroke="#466374"/>
+<g fill="none" stroke="#62c9bf" stroke-width="3"><path d="M252 143H275V293H252M252 218H310M536 218H584M743 218H776V143H805M776 218H805M776 218V293H805"/></g>
+<g fill="#0e2a38" stroke="#467681" stroke-width="1.5"><rect x="40" y="114" width="212" height="58" rx="8"/><rect x="40" y="189" width="212" height="58" rx="8"/><rect x="40" y="264" width="212" height="58" rx="8"/><rect x="310" y="164" width="226" height="108" rx="9"/><rect x="584" y="164" width="159" height="108" rx="9" fill="#342620" stroke="#ff914a"/></g>
+<g font-size="24" text-anchor="middle"><text x="146" y="151">VWAP</text><text x="146" y="226">Session open</text><text x="146" y="301">Liquidity bands</text><text x="423" y="211" font-weight="700">Combine</text><text x="423" y="245" fill="#9cdad3" font-size="20">Optional AI draft</text><text x="663" y="211" font-weight="700" fill="#ffad70">Policy</text><text x="663" y="245" font-size="20">Evaluate</text></g>
+<g fill="#62c9bf"><path d="M311 218l-12-7v14zM585 218l-12-7v14zM806 143l-12-7v14zM806 218l-12-7v14zM806 293l-12-7v14z"/></g>
+<g font-size="24" font-weight="bold"><text x="829" y="150">Block</text><text x="829" y="225">Preview</text><text x="829" y="288" fill="#77dfcd">Send if requested</text></g>
+<text x="829" y="317" font-size="19" fill="#b1cbd0">Requires approval</text>
+</g></svg>

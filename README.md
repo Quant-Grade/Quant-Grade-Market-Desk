@@ -1,130 +1,61 @@
 # Quant-Grade Market Desk
 
-**Market context, not blind signals.**
+A Python pipeline for turning crypto market data into a short, reviewable report. I built it so I could check the numbers behind a sentence and see exactly why a message went out or stayed local.
 
-Local-first AI market context pipeline for structured crypto intelligence, risk-aware reports, policy-gated LLM summaries, and Discord-ready delivery. Built by Ravebear.
+![Market Desk combines VWAP, session open and liquidity bands before checking whether to block, preview or deliver a report.](docs/market-desk.svg)
 
-## What It Is
+## Follow one report
 
-Quant-Grade Market Desk is a deterministic market intelligence pipeline. It autonomously bridges the gap between raw quantitative metrics and actionable narrative context. The system:
-- Reads highly-validated local market data (e.g. Parquet files).
-- Builds structured snapshots bridging raw data to analyst modules.
-- Generates precise packets covering VWAP topography, Session boundaries, and Liquidity band compression.
-- Combines these structural data points deterministically.
-- Asks a localized Large Language Model (LLM) to translate this pure context into a concise, readable market report.
-- Subjects the report to a rigid Alert Policy Gate, discarding duplicate/cooldown triggers or unsafe terms.
-- Safely delivers the finalized intel directly to a Discord webhook for review.
+Suppose a market moves above its session open while trading below its volume-weighted average price (VWAP). Both can be true. The desk keeps those reference points separate, adds nearby liquidity bands, then combines the observations into one structured record. An optional local language model can turn that record into prose.
 
-## What It Is Not
+The report and its delivery decision have separate records. A `watch` report stays in preview even when someone requests delivery. A duplicate packet stops before the severity check. A successful run can therefore end with **zero messages sent**.
 
-- **Not financial advice**
-- **Not trade execution**
-- **Not a buy/sell signal room**
-- **Not a guaranteed-profit system**
-- **Not an exchange collector inside this repo** (The pipeline consumes locally prepared data generated externally).
+## Try the sample
 
-## Current Pipeline
+From the repository root, use a Python environment where `python` resolves to the same interpreter for subprocesses. This example uses the bundled analyst inputs, skips the model and requests a local preview.
 
-```mermaid
-graph TD
-    A[Latest OKX Parquet] --> B[Market Snapshot Builder]
-    B --> C[VWAP Producer]
-    B --> D[Session Open Producer]
-    B --> E[Liquidity Bands Producer]
-    C --> F[Multi-Role Combiner]
-    D --> F
-    E --> F
-    F --> G[Local LLM Writer]
-    G --> H[Alert Policy Gate]
-    H --> I[Discord Egress]
+```sh
+python -m pipelines.market_report_pipeline_runner.cli run --input-mode sample --skip-llm --dry-run
 ```
 
-## Frozen v0.1 Modules
+Check `outputs/pipeline/latest_pipeline_result.json` for the steps that ran and the delivery action. Compare it with `outputs/policy/latest_alert_policy_decision.json` for the reason. A failed step can leave an earlier policy file in place, so check the run status first.
 
-The pipeline guarantees data integrity via fail-closed module isolation. Current established domains:
+## Read the code
 
-- `integrations/discord_webhook_egress`
-- `analysts/vwap_packet_producer`
-- `analysts/session_open_packet_producer`
-- `analysts/liquidity_bands_packet_producer`
-- `analysts/multi_role_market_read_combiner`
-- `analysts/local_llm_market_report_writer`
-- `policy/alert_policy_gate`
-- `context/market_snapshot_builder`
-- `context/latest_parquet_resolver`
-- `pipelines/market_report_pipeline_runner`
-- `ops/operator_run_profiles`
-- `ops/controlled_run_supervisor`
+| Question | Start here |
+| --- | --- |
+| Which observations went in? | [Snapshot builder](context/market_snapshot_builder/) and [Parquet selection](context/latest_parquet_resolver/) |
+| How are the measurements combined? | [VWAP](analysts/vwap_packet_producer/), [session open](analysts/session_open_packet_producer/), [liquidity bands](analysts/liquidity_bands_packet_producer/) and [combiner](analysts/multi_role_market_read_combiner/) |
+| Which words came from the model? | [Local report writer](analysts/local_llm_market_report_writer/) |
+| Why was a report held? | [Policy rules](policy/alert_policy_gate/gate.py) and [pipeline runner](pipelines/market_report_pipeline_runner/runner.py) |
+| What controls delivery? | [Operator profiles](ops/operator_run_profiles/) and [Discord adapter](integrations/discord_webhook_egress/) |
 
-## Quickstart: Safe Dry Run
+## Use your own data
 
-Execute the full context-gathering, LLM writing, and policy gating loop safely without broadcasting:
+An external collector supplies the Parquet files. For `latest` mode, set `--snapshot-root` to your own directory. The built-in default is specific to the original development machine. For model-written reports, set `LOCAL_LLM_BASE_URL` and `LOCAL_LLM_MODEL` for an OpenAI-compatible service you control, then omit `--skip-llm`.
 
-```bash
+```sh
+python -m pipelines.market_report_pipeline_runner.cli run --input-mode latest --snapshot-root ./candles --source okx_ws --symbol BTC-USDT-SWAP --skip-llm --dry-run
+```
+
+<details>
+<summary>Operator profiles and delivery controls</summary>
+
+After configuring the local inputs and model, use `dry_run_latest` for a single preview or [the supervisor](ops/controlled_run_supervisor/) for a bounded series.
+
+```sh
 python -m ops.operator_run_profiles.cli run --profile dry_run_latest --symbol BTC-USDT-SWAP
-```
-
-## Controlled Repeated Run
-
-Execute a bounded foreground polling loop (e.g. 3 cycles, 5 minutes apart) securely:
-
-```bash
 python -m ops.controlled_run_supervisor.cli run --profile dry_run_latest --symbol BTC-USDT-SWAP --interval-seconds 300 --max-runs 3
 ```
 
-## Live Discord Mode
+The policy blocks invalid packets, previously sent packet IDs and informational reports. Watch reports stay local. Important reports have a cooldown by asset and event type. Urgent packets bypass that cooldown but still face validation and duplicate checks.
 
-> [!WARNING]  
-> Never commit or print webhook URLs inside the codebase or logs. 
+The `send_if_allowed_latest` profile and the pipeline's `--send` flag can post to Discord when policy permits. **Send takes precedence if both CLI flags are present.** Keep `DISCORD_WEBHOOK_URL` in the local environment and leave it unset while testing. Keep generated logs and reports private.
 
-To run the pipeline and securely deliver approved intel via Discord, the environment must contain your webhook address. 
+</details>
 
-```env
-DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/YOUR/TOKEN"
-```
+## Scope
 
-Once secured, you may execute:
+Market Desk summarizes observations for research. It does not collect exchange feeds, place orders or provide financial advice. The [roadmap](ROADMAP.md) tracks proposed work separately from the modules above.
 
-```bash
-python -m ops.operator_run_profiles.cli run --profile send_if_allowed_latest --symbol BTC-USDT-SWAP
-```
-
-## Local LLM Requirement
-
-The pipeline delegates natural language narrative mapping to a local LLM API (e.g., LM Studio, vLLM). It expects an OpenAI-compatible endpoint.
-
-Required Environment Variables:
-```env
-LOCAL_LLM_BASE_URL=http://localhost:1234/v1
-LOCAL_LLM_MODEL=llama-3.2-3b-instruct
-```
-
-## Data Requirement
-
-This codebase isolates orchestration from exchange scraping. In `latest` mode, it natively discovers external local OKX `.parquet` files from an external collector path shaped like:
-
-`C:\CryptoSystems\Collector - OKX\data\normalized\okx\candles`
-
-## Safety Design
-
-The Quant-Grade Market Desk is secured by design:
-- **Fail-Closed Schemas**: If a parquet file is corrupt or an LLM drifts structurally, the system halts instantly.
-- **Forbidden-Language Guards**: Hardcoded regex blocks explicitly forbid "buy/sell here", "financial advice", "guaranteed", etc., from passing combiner pipelines.
-- **Message Length Guards**: Webhook payload sizes are constrained.
-- **Alert Policy Gate**: All outputs run through a policy filter enforcing structural intent.
-- **Duplicate/Cooldown Protection**: Prevents spamming alerts during oscillating bounds.
-- **Default Dry-Run Behavior**: Subprocesses never issue `POST` commands unless the highest level operator wrapper explicitly cascades `--send`.
-
-## Roadmap
-
-Scheduled capabilities deferred to later phases:
-- RVOL producer
-- CVD producer
-- BBO/order book ingestion
-- Coinbase/Kraken provider adapters
-- dashboard
-- AI debate personas
-- user memory / DMs
-- token/payment layer
-- background scheduler/service
-- fast scalp alert layer
+Built by **RaveBear** · [Quant-Grade](https://github.com/Quant-Grade)
