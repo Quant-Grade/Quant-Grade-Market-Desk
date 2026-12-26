@@ -1,4 +1,4 @@
-# Quant-Grade Market Desk
+# Quant-Grade · Market Desk
 
 A Python pipeline for turning crypto market data into a short, reviewable report. I built it so I could check the numbers behind a sentence and see exactly why a message went out or stayed local.
 
@@ -58,4 +58,4 @@ The `send_if_allowed_latest` profile and the pipeline's `--send` flag can post t
 
 Market Desk summarizes observations for research. It does not collect exchange feeds, place orders or provide financial advice. The [roadmap](ROADMAP.md) tracks proposed work separately from the modules above.
 
-Built by **RaveBear** · [Quant-Grade](https://github.com/Quant-Grade)
+[Explore the illustrated field guide](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/README.md) · **RaveBear** · [Quant-Grade](https://github.com/Quant-Grade)
