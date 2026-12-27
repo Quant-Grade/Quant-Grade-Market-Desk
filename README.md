@@ -4,23 +4,19 @@
 
 Market Desk turns timestamped market inputs into a research report and records a separate decision about delivery. I wanted to be able to trace a sentence back to its measurements even when a language model helped write it.
 
-[**Open the source**](ARCHITECTURE.md) · [Run locally](#try-the-sample)
+[**Read the architecture**](ARCHITECTURE.md) · [Pipeline runner](pipelines/market_report_pipeline_runner/runner.py) · [Run locally](#try-the-sample)
 
-## One observation, two decisions
+## A second copy stops earlier
 
-An optional writer can change the phrasing. The snapshot and analyst packets fix the measurements before that step. A report can be valid and still stay local.
+A report can be accurate and still stay local. The [policy gate](policy/alert_policy_gate/gate.py) checks for a duplicate before it looks at severity. A new `watch` packet reaches the severity check and becomes a dry run. A duplicate stops at the earlier check.
 
-![Snapshot → Measurements → Report → Policy. Observation valid. Delivery disabled. Keep the report local.](docs/decision.svg)
-
-**Public pipeline and sample inputs.** The examples below can be inspected independently of a live service.
-
-**Check the boundary.** Run a sample twice with delivery disabled. Compare the run identifiers before trusting the latest policy file. A leftover decision can belong to an earlier run.
+![A duplicate stops before severity. A new watch packet becomes a dry run. Neither sends a message.](docs/decision.svg)
 
 ## Follow one report
 
 Suppose a market moves above its session open while trading below its volume-weighted average price (VWAP). Both can be true. The desk keeps those reference points separate, adds nearby liquidity bands, then combines the observations into one structured record. An optional local language model can turn that record into prose.
 
-The report and its delivery decision have separate records. A `watch` report stays in preview even when someone requests delivery. A duplicate packet stops before the severity check. A successful run can therefore end with **zero messages sent**.
+The pipeline records what it measured separately from the policy decision. Compare both records after the sample run, especially if an earlier attempt failed.
 
 ![Market Desk combines VWAP, session open and liquidity bands before checking whether to block, preview or deliver a report.](docs/market-desk.svg)
 
