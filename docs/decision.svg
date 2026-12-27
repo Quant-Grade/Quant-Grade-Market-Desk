@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 252" width="760" height="252" role="img"><title>MARKET DESK    /    Decision path</title><rect width="760" height="252" rx="14" fill="#091725"/>
+<path d="M475 48 Q570 58 630 4 T765 8" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 53 Q570 63 630 9 T765 13" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 58 Q570 68 630 14 T765 18" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 63 Q570 73 630 19 T765 23" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 68 Q570 78 630 24 T765 28" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 73 Q570 83 630 29 T765 33" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 78 Q570 88 630 34 T765 38" fill="none" stroke="#183444" stroke-width="1.4"/>
+<text x="25" y="39" fill="#ffe6bf" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700">MARKET DESK    /    Decision path</text>
+<line x1="25" y1="60" x2="735" y2="60" stroke="#39546a" stroke-width="2"/>
+<text x="103" y="106" fill="#f0f6fa" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700">Snapshot</text>
+<line x1="113" y1="133" x2="269" y2="133" stroke="#68e0c8" stroke-width="2"/>
+<path d="M259 127l10 6 -10 6" fill="none" stroke="#68e0c8" stroke-width="2"/>
+<circle cx="103" cy="133" r="5" fill="#68e0c8"/>
+<text x="288" y="106" fill="#f0f6fa" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700">Measurements</text>
+<line x1="298" y1="133" x2="454" y2="133" stroke="#68e0c8" stroke-width="2"/>
+<path d="M444 127l10 6 -10 6" fill="none" stroke="#68e0c8" stroke-width="2"/>
+<circle cx="288" cy="133" r="5" fill="#68e0c8"/>
+<text x="473" y="106" fill="#f0f6fa" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700">Report</text>
+<line x1="483" y1="133" x2="639" y2="133" stroke="#68e0c8" stroke-width="2"/>
+<path d="M629 127l10 6 -10 6" fill="none" stroke="#68e0c8" stroke-width="2"/>
+<circle cx="473" cy="133" r="5" fill="#68e0c8"/>
+<text x="658" y="106" fill="#f0f6fa" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700">Policy</text>
+<circle cx="658" cy="133" r="5" fill="#68e0c8"/>
+<text x="25" y="185" fill="#aed0e3" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700">OBSERVATION</text>
+<text x="25" y="221" fill="#f0f6fa" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="500">Observation valid</text>
+<text x="265" y="185" fill="#ffac61" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700">EXCEPTION</text>
+<text x="265" y="221" fill="#f0f6fa" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="500">Delivery disabled</text>
+<text x="510" y="185" fill="#68e0c8" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700">RESPONSE</text>
+<text x="510" y="221" fill="#f0f6fa" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="500">Keep the report local</text>
+</svg>
