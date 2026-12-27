@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 321" width="760" height="321" role="img"><title>MARKET DESK    /    Two watch reports</title><rect width="760" height="321" rx="14" fill="#091725"/>
+<path d="M475 48 Q570 58 630 4 T765 8" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 53 Q570 63 630 9 T765 13" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 58 Q570 68 630 14 T765 18" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 63 Q570 73 630 19 T765 23" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 68 Q570 78 630 24 T765 28" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 73 Q570 83 630 29 T765 33" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 78 Q570 88 630 34 T765 38" fill="none" stroke="#183444" stroke-width="1.4"/>
+<text x="25" y="39" fill="#ffe6bf" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700">MARKET DESK    /    Two watch reports</text>
+<line x1="25" y1="60" x2="735" y2="60" stroke="#39546a" stroke-width="2"/>
+<text x="26" y="105" fill="#aed0e3" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="500">Both packets pass the structural check.</text>
+<text x="24" y="163" fill="#ffe6bf" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">Already seen</text>
+<line x1="194" y1="155" x2="262" y2="155" stroke="#68e0c8" stroke-width="2"/>
+<path d="M252 149l10 6 -10 6" fill="none" stroke="#68e0c8" stroke-width="2"/>
+<text x="362" y="163" fill="#ffac61" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600">Stop here</text>
+<line x1="451" y1="155" x2="531" y2="155" stroke="#ffac61" stroke-width="2" stroke-dasharray="7 6" />
+<text x="735" y="163" fill="#ffac61" text-anchor="end" font-family="Arial, sans-serif" font-size="24" font-weight="700">Block duplicate</text>
+<text x="24" y="252" fill="#ffe6bf" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">New packet</text>
+<line x1="194" y1="244" x2="262" y2="244" stroke="#68e0c8" stroke-width="2"/>
+<path d="M252 238l10 6 -10 6" fill="none" stroke="#68e0c8" stroke-width="2"/>
+<text x="362" y="252" fill="#f0f6fa" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600">Watch</text>
+<line x1="451" y1="244" x2="531" y2="244" stroke="#68e0c8" stroke-width="2"/>
+<path d="M521 238l10 6 -10 6" fill="none" stroke="#68e0c8" stroke-width="2"/>
+<text x="735" y="252" fill="#68e0c8" text-anchor="end" font-family="Arial, sans-serif" font-size="24" font-weight="700">Dry run only</text>
+<text x="26" y="302" fill="#aed0e3" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="500">Messages sent    /    0</text>
+</svg>

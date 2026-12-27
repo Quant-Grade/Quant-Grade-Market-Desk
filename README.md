@@ -1,14 +1,24 @@
-# Quant-Grade · Market Desk
+# Market Desk
 
-A Python pipeline for turning crypto market data into a short, reviewable report. I built it so I could check the numbers behind a sentence and see exactly why a message went out or stayed local.
+[Quant-Grade](https://github.com/Quant-Grade)  /  [Field guide](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/README.md)  /  Reporting pipeline
 
-![Market Desk combines VWAP, session open and liquidity bands before checking whether to block, preview or deliver a report.](docs/market-desk.svg)
+Market Desk turns timestamped market inputs into a research report and records a separate decision about delivery. I wanted to be able to trace a sentence back to its measurements even when a language model helped write it.
+
+[**Read the architecture**](ARCHITECTURE.md) · [Pipeline runner](pipelines/market_report_pipeline_runner/runner.py) · [Run locally](#try-the-sample)
+
+## A second copy stops earlier
+
+A report can be accurate and still stay local. The [policy gate](policy/alert_policy_gate/gate.py) checks for a duplicate before it looks at severity. A new `watch` packet reaches the severity check and becomes a dry run. A duplicate stops at the earlier check.
+
+![A duplicate stops before severity. A new watch packet becomes a dry run. Neither sends a message.](docs/decision.svg)
 
 ## Follow one report
 
 Suppose a market moves above its session open while trading below its volume-weighted average price (VWAP). Both can be true. The desk keeps those reference points separate, adds nearby liquidity bands, then combines the observations into one structured record. An optional local language model can turn that record into prose.
 
-The report and its delivery decision have separate records. A `watch` report stays in preview even when someone requests delivery. A duplicate packet stops before the severity check. A successful run can therefore end with **zero messages sent**.
+The pipeline records what it measured separately from the policy decision. Compare both records after the sample run, especially if an earlier attempt failed.
+
+![Market Desk combines VWAP, session open and liquidity bands before checking whether to block, preview or deliver a report.](docs/market-desk.svg)
 
 ## Try the sample
 
@@ -58,4 +68,8 @@ The `send_if_allowed_latest` profile and the pipeline's `--send` flag can post t
 
 Market Desk summarizes observations for research. It does not collect exchange feeds, place orders or provide financial advice. The [roadmap](ROADMAP.md) tracks proposed work separately from the modules above.
 
-[Explore the illustrated field guide](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/README.md) · **RaveBear** · [Quant-Grade](https://github.com/Quant-Grade)
+---
+
+A report needs an observation cutoff. Data Collector shows how late trades change what was knowable.
+
+**Continue to [Data Collector](https://github.com/Quant-Grade/QG-Data-Collector)** · [All studies](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/README.md) · [RaveBear](https://github.com/Quant-Grade)
